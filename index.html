@@ -3,50 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Піцерія</title>
+  <meta name="description" content="VULCANO — справжня неаполітанська піца на дровах з доставкою за 35 хвилин." />
+  <title>VULCANO — Неаполітанська піцерія</title>
+  
+  <!-- Сучасні шрифти Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <a href="#">Логотип</a>
-    <nav>
-      <a href="#menu">Меню</a>
-      <a href="#about">Про нас</a>
-      <a href="#contacts">Контакти</a>
-    </nav>
+
+  <!-- Липка навігація з ефектом розмиття -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">🔥 VULCANO</a>
+      
+      <nav class="nav" id="nav">
+        <a href="#menu" class="nav__link">Меню</a>
+        <a href="#about" class="nav__link">Про печі та тісто</a>
+        <a href="#reviews" class="nav__link">Відгуки</a>
+        <a href="#contacts" class="nav__link">Контакти</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="cart-btn" id="cart-toggle" aria-label="Відкрити кошик">
+          🛒 <span class="cart-btn__count" id="cart-count">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section>
-      <h1>Заголовок</h1>
-      <p>Короткий опис піцерії.</p>
-      <a href="#menu">До меню</a>
-    </section>
-
-    <section id="menu">
-      <h2>Меню</h2>
-      <div>
-        <article>
-          <h3>Піца 1</h3>
-          <p>Опис піци.</p>
-          <span>200 грн</span>
-        </article>
-        <article>
-          <h3>Піца 2</h3>
-          <p>Опис піци.</p>
-          <span>220 грн</span>
-        </article>
+    <!-- Головний екран (Hero) -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="badge">Дров'яна піч • 485°C • 90 секунд</span>
+          <h1 class="hero__title">Справжня Неаполітанська піца з хрусткими бортиками</h1>
+          <p class="hero__subtitle">
+            Витримуємо тісто 48 годин на італійському борошні типу «00». Доставляємо гарячою у термосумках за 35 хвилин.
+          </p>
+          <div class="hero__btns">
+            <a href="#menu" class="btn btn--primary">Обрати піцу</a>
+            <a href="#about" class="btn btn--outline">Як ми готуємо</a>
+          </div>
+          <div class="hero__stats">
+            <div><strong>4.9 ★</strong><span>Рейтинг гостей</span></div>
+            <div><strong>35 хв</strong><span>Середня доставка</span></div>
+            <div><strong>100%</strong><span>Італійські сири</span></div>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <img 
+            src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80" 
+            alt="Апетитна неаполітанська піца Маргарита" 
+            class="hero__img"
+          />
+        </div>
       </div>
     </section>
 
-    <section id="about">
-      <h2>Про нас</h2>
-      <p>Текст про заклад.</p>
+    <!-- Секція Меню з фільтрацією -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Наше меню</h2>
+          <p class="section__desc">Діаметр кожної піци — 32 см. Готуємо одразу після замовлення.</p>
+          
+          <div class="filters" role="tablist">
+            <button class="filter-btn active" data-filter="all">Усі</button>
+            <button class="filter-btn" data-filter="meat">М'ясні</button>
+            <button class="filter-btn" data-filter="cheese">Сирні</button>
+            <button class="filter-btn" data-filter="spicy">Гострі 🌶️</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Картка 1 -->
+          <article class="pizza-card" data-category="meat spicy">
+            <div class="pizza-card__img-wrap">
+              <span class="pizza-card__tag">Хіт</span>
+              <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80" alt="Піца Діабола" loading="lazy">
+            </div>
+            <div class="pizza-card__body">
+              <div class="pizza-card__top">
+                <h3>Діабола</h3>
+                <span class="weight">460 г</span>
+              </div>
+              <p>Пікантна салямі пепероні, моцарела фіор ді латте, томати Сан-Марцано, перець чилі та мед.</p>
+              <div class="pizza-card__footer">
+                <span class="price">285 грн</span>
+                <button class="btn btn--small add-to-cart" data-name="Діабола" data-price="285">+ У кошик</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Картка 2 -->
+          <article class="pizza-card" data-category="cheese">
+            <div class="pizza-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Піца Кватро Формаджі" loading="lazy">
+            </div>
+            <div class="pizza-card__body">
+              <div class="pizza-card__top">
+                <h3>Кватро Формаджі</h3>
+                <span class="weight">440 г</span>
+              </div>
+              <p>Вершкова основа, моцарела, горгонзола дольче, витриманий пармезан та проволоне з волоським горіхом.</p>
+              <div class="pizza-card__footer">
+                <span class="price">310 грн</span>
+                <button class="btn btn--small add-to-cart" data-name="Кватро Формаджі" data-price="310">+ У кошик</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Картка 3 -->
+          <article class="pizza-card" data-category="meat">
+            <div class="pizza-card__img-wrap">
+              <span class="pizza-card__tag">Вибір шефа</span>
+              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="Прошуто Крудо та Рукола" loading="lazy">
+            </div>
+            <div class="pizza-card__body">
+              <div class="pizza-card__top">
+                <h3>Прошуто та Рукола</h3>
+                <span class="weight">480 г</span>
+              </div>
+              <p>Пармська шинка 18-місячної витримки, свіжа рукола, томати чері, моцарела та пластівці пармезану.</p>
+              <div class="pizza-card__footer">
+                <span class="price">330 грн</span>
+                <button class="btn btn--small add-to-cart" data-name="Прошуто та Рукола" data-price="330">+ У кошик</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Картка 4 -->
+          <article class="pizza-card" data-category="cheese">
+            <div class="pizza-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=600&q=80" alt="Маргарита Буфала" loading="lazy">
+            </div>
+            <div class="pizza-card__body">
+              <div class="pizza-card__top">
+                <h3>Маргарита Буфала</h3>
+                <span class="weight">430 г</span>
+              </div>
+              <p>Класика Неаполя: перетерті томати, ніжна моцарела з молока буйволиці, свіжий базилік та оливкова олія Extra Virgin.</p>
+              <div class="pizza-card__footer">
+                <span class="price">240 грн</span>
+                <button class="btn btn--small add-to-cart" data-name="Маргарита Буфала" data-price="240">+ У кошик</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секція Про нас (Переваги) -->
+    <section id="about" class="section section--dark">
+      <div class="container about__grid">
+        <div class="about__text">
+          <span class="badge">Наша філософія</span>
+          <h2 class="section__title">Секрет ідеального тіста — у часі та вогні</h2>
+          <p>
+            Ми не використовуємо скалки. Кожен корж піцайоло розтягує виключно руками, щоб зберегти мільйони бульбашок повітря в бортиках.
+          </p>
+          <ul class="features-list">
+            <li><strong>48 годин ферментації:</strong> тісто легке для шлунку і має насичений хлібний аромат.</li>
+            <li><strong>Піч на букових дровах:</strong> температура 485°C випікає піцу за півтори хвилини, залишаючи начинку соковитою.</li>
+            <li><strong>Фермерські продукти:</strong> щоранку отримуємо свіжу страчателу, зелень та томати.</li>
+          </ul>
+        </div>
+        <div class="about__cards">
+          <div class="info-box">
+            <span class="info-box__num">01</span>
+            <h3>Борошно Caputo</h3>
+            <p>Прямі поставки з Неаполя для бездоганної текстури.</p>
+          </div>
+          <div class="info-box">
+            <span class="info-box__num">02</span>
+            <h3>Безкоштовна доставка</h3>
+            <p>При замовленні від 500 грн у будь-який район міста.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Відгуки -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <h2 class="section__title center">Що кажуть гості</h2>
+        <div class="reviews-grid">
+          <blockquote class="review-card">
+            <p>«Найсмачніша Діабола в місті! Бортики пухкі, з легким ароматом димку, а поєднання гострого чилі з медом — просто космос».</p>
+            <cite>— Олександр К.</cite>
+          </blockquote>
+          <blockquote class="review-card">
+            <p>«Привезли за 28 хвилин, піца була настільки гарячою, що сир тягнувся на пів метра. Тепер замовляємо лише у Vulcano».</p>
+            <cite>— Марія В.</cite>
+          </blockquote>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer id="contacts">
-    <p>Адреса та контакти</p>
+  <!-- Футер -->
+  <footer id="contacts" class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#" class="logo">🔥 VULCANO</a>
+        <p class="footer__copy">Справжня неаполітанська піца на дровах. Щодня з 10:00 до 22:30.</p>
+      </div>
+      <div>
+        <h4>Адреса</h4>
+        <p>вул. Ярославів Вал, 14Б</p>
+        <p>Самовивіз зі знижкою -10%</p>
+      </div>
+      <div>
+        <h4>Контакти</h4>
+        <p><a href="tel:+380991234567">+38 (099) 123-45-67</a></p>
+        <p>Instagram: @vulcano.pizza</p>
+      </div>
+    </div>
   </footer>
+
+  <!-- Виїжджаючий кошик (Drawer) -->
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h3>Ваше замовлення</h3>
+      <button id="cart-close" class="close-btn" aria-label="Закрити">✕</button>
+    </div>
+    <div class="cart-drawer__items" id="cart-items">
+      <p class="empty-msg">Кошик порожній. Оберіть смачну піцу!</p>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-total">
+        <span>Разом:</span>
+        <strong id="cart-total">0 грн</strong>
+      </div>
+      <button class="btn btn--primary btn--full" id="checkout-btn">Оформити замовлення</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
