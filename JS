@@ -1,1 +1,123 @@
 
+// ПЕРЕХІД МІЖ ЕТАПАМИ
+
+function changePage(hide, show) {
+
+    document.getElementById(hide).style.display = "none";
+
+    document.getElementById(show).style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// ПЕРЕХІД ДО ВИБАЧЕННЯ
+
+function showApology() {
+    changePage("page0", "page1");
+}
+
+
+// ПЕРЕХІД ДО ВИБОРУ
+
+function showChoice() {
+    changePage("page1", "page2");
+}
+
+
+// ЯКЩО ДАНЯ ПРОБАЧИВ
+
+function forgive() {
+
+    let answer = document.getElementById("answer");
+
+    answer.innerHTML = `
+        ❤️ Дякую тобі, Даня!
+        <br><br>
+        Я дуже ціную твоє прощення.
+        Обіцяю працювати над собою!
+    `;
+
+    answer.style.display = "block";
+
+}
+
+
+// ЯКЩО ДАНІ ПОТРІБЕН ЧАС
+
+function think() {
+
+    let answer = document.getElementById("answer");
+
+    answer.innerHTML = `
+        🥺 Я розумію.
+        <br><br>
+        Не поспішай. Я почекаю,
+        скільки буде потрібно.
+    `;
+
+    answer.style.display = "block";
+
+}
+
+
+// МУЗИКА
+
+let music = document.getElementById("music");
+
+function playMusic() {
+
+    let button = document.getElementById("musicButton");
+
+    if (music.paused) {
+
+        music.play();
+
+        button.innerHTML = "⏸️ Зупинити музику";
+
+    } else {
+
+        music.pause();
+
+        button.innerHTML = "🎵 Увімкнути музику";
+
+    }
+
+}
+
+
+// АНІМАЦІЯ СЕРДЕЧОК
+
+function createHeart() {
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    let hearts = ["❤️", "💕", "💗", "💖", "💘"];
+
+    heart.innerHTML = hearts[
+        Math.floor(Math.random() * hearts.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+
+}
+
+
+// СТВОРЮЄМО СЕРДЕЧКА КОЖНІ 500 МС
+
+setInterval(createHeart, 500);
