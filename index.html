@@ -322,3 +322,199 @@
             justify-content: center;
             gap: 8px;
             margin: 24px 0 18px;
+margin: 24px 0 18px;
+}
+.progress-dots span {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.15);
+transition: all 0.35s ease;
+}
+.progress-dots span.active {
+width: 24px;
+border-radius: 999px;
+background: linear-gradient(90deg, var(--indigo), var(--cyan));
+box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+/* Кнопки */
+.btn {
+width: 100%;
+padding: 15px 24px;
+border-radius: 15px;
+font-size: 16px;
+font-weight: 600;
+font-family: inherit;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.btn-primary {
+border: none;
+color: #ffffff;
+background: linear-gradient(135deg, var(--indigo), var(--blue), var(--cyan));
+background-size: 200% 200%;
+box-shadow: 0 10px 26px rgba(59, 130, 246, 0.35);
+animation: btnGradient 5s ease infinite;
+}
+.btn-primary::after {
+content: "";
+position: absolute;
+top: 0;
+left: -120%;
+width: 80%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+transform: skewX(-22deg);
+transition: left 0.65s ease;
+}
+.btn-primary:hover::after {
+left: 140%;
+}
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: 0 14px 34px rgba(59, 130, 246, 0.52);
+}
+@keyframes btnGradient {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+.final-actions {
+display: none;
+flex-direction: column;
+gap: 12px;
+margin-top: 24px;
+}
+.final-actions.visible {
+display: flex;
+animation: popText 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.btn-secondary {
+background: rgba(255, 255, 255, 0.04);
+color: var(--text-secondary);
+border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.btn-secondary:hover {
+background: rgba(255, 255, 255, 0.09);
+color: #ffffff;
+border-color: rgba(255, 255, 255, 0.25);
+transform: translateY(-1px);
+}
+/* Блок відповіді після вибору */
+.response-box {
+display: none;
+margin-top: 20px;
+padding: 20px 22px;
+border-radius: 16px;
+background: rgba(12, 16, 26, 0.88);
+border: 1px solid rgba(99, 102, 241, 0.35);
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+font-size: 15.5px;
+line-height: 1.65;
+color: #e2e8f0;
+}
+.response-box.visible {
+display: block;
+animation: popText 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.contact-btn {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+margin-top: 14px;
+padding: 10px 18px;
+border-radius: 11px;
+background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(6, 182, 212, 0.25));
+color: #93c5fd;
+text-decoration: none;
+font-weight: 600;
+font-size: 14.5px;
+border: 1px solid rgba(96, 165, 250, 0.35);
+transition: all 0.25s ease;
+}
+.contact-btn:hover {
+background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(6, 182, 212, 0.4));
+color: #ffffff;
+transform: translateY(-1px);
+}
+@media (max-width: 520px) {
+.card {
+padding: 28px 20px;
+border-radius: 22px;
+}
+h1 {
+font-size: 26px;
+}
+.step-block {
+font-size: 15.5px;
+padding: 14px 15px;
+}
+}
+
+
+Відверто та без тиску
+Музика: вимк
+
+Даня, вибач мені
+Я зробив цю сторінку, бо не хочу нав'язуватися чи тиснути на тебе, але мені справді важливо сказати тобі це чесно.
+Останнім часом я поводився егоїстично — занадто зациклився на собі, своїх бажаннях та емоціях і зовсім не думав про те, як це виглядає та відчувається для тебе. Мені щиро соромно за це.
+Наша дружба для мене дуже важлива. Я не шукаю собі виправдань і не чекаю, що все одразу стане як раніше. Просто хочу, щоб ти знав: я все усвідомив і мені прикро, що я тебе підвів.
+Якщо тобі потрібен час, щоб охолонути — бери стільки, скільки треба. Я повністю поважаю твоє рішення.
+
+Продовжити →
+Я готовий поговорити
+Мені ще потрібен час
+let currentStep = 1;
+const totalSteps = 4;
+let musicStarted = false;
+const audio = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+const musicLabel = document.getElementById('musicLabel');
+audio.volume = 0.35;
+function playMusic() {
+audio.play().then(() => {
+musicBtn.classList.add('playing');
+musicLabel.textContent = 'Музика: увімк';
+musicStarted = true;
+}).catch(() => {});
+}
+function toggleMusic() {
+if (audio.paused) {
+playMusic();
+} else {
+audio.pause();
+musicBtn.classList.remove('playing');
+musicLabel.textContent = 'Музика: вимк';
+}
+}
+function nextStep() {
+if (!musicStarted && audio.paused) {
+playMusic();
+}
+if (currentStep < totalSteps) {
+currentStep++;
+const nextBlock = document.getElementById('step' + currentStep);
+nextBlock.classList.add('visible');
+const dots = document.querySelectorAll('#progressDots span');
+dots.forEach((dot, idx) => {
+if (idx < currentStep) dot.classList.add('active');
+});
+nextBlock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+if (currentStep === totalSteps) {
+document.getElementById('stepControls').style.display = 'none';
+document.getElementById('finalActions').classList.add('visible');
+}
+}
+}
+function selectOption(type) {
+const box = document.getElementById('responseBox');
+box.classList.add('visible');
+if (type === 'talk') {
+box.innerHTML = Дякую, Даня, що дав шанс усе спокійно обговорити. Напиши або набери, коли будеш готовий — я на зв'язку і готовий тебе вислухати.<br> <a class="contact-btn" href="https://t.me" target="_blank">Написати мені в Telegram →</a>;
+} else {
+box.innerHTML = Я повністю розумію і поважаю твій вибір. Не буду тебе турбувати — якщо колись захочеш поговорити, я завжди відкритий.;
+}
+box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
