@@ -21,7 +21,6 @@ body {
 
     color: white;
     font-family: 'Segoe UI', sans-serif;
-
     text-align: center;
     overflow-x: hidden;
 }
@@ -29,12 +28,9 @@ body {
 .container {
     max-width: 850px;
     width: 90%;
-
     margin: auto;
     padding: 60px 0 40px;
 }
-
-/* ЗАГОЛОВОК */
 
 h1 {
     font-size: 43px;
@@ -50,7 +46,6 @@ h1 {
 h2 {
     color: #ff8fba;
     margin-top: 25px;
-
     text-shadow: 0 0 15px #ff0055;
 }
 
@@ -59,8 +54,6 @@ h2 {
     font-size: 20px;
     color: #ffc5dc;
 }
-
-/* КАРТКА */
 
 .card {
     margin: 40px auto;
@@ -82,25 +75,18 @@ h2 {
 
 .card:hover {
     transform: translateY(-5px);
-
-    box-shadow:
-        0 0 40px rgba(255, 0, 100, 0.5);
+    box-shadow: 0 0 40px rgba(255, 0, 100, 0.5);
 }
 
 .card p {
     font-size: 19px;
     line-height: 1.8;
-
     margin-bottom: 18px;
-
     color: #ffe3ef;
 }
 
-/* КНОПКИ */
-
 button {
     display: inline-block;
-
     margin: 12px;
     padding: 17px 35px;
 
@@ -114,61 +100,47 @@ button {
     );
 
     color: white;
-
     font-size: 18px;
     font-weight: bold;
 
     cursor: pointer;
 
-    box-shadow:
-        0 0 20px rgba(255, 0, 85, 0.5);
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
 
     transition: all 0.3s ease;
 }
 
 button:hover {
     transform: scale(1.08);
-
-    box-shadow:
-        0 0 35px #ff0055;
+    box-shadow: 0 0 35px #ff0055;
 }
 
 button:active {
     transform: scale(0.94);
 }
 
-/* ВІДПОВІДЬ */
-
 #answer {
     display: none;
-
     margin: 30px auto;
     padding: 25px;
-
     max-width: 650px;
 
     color: #ff9fc4;
     font-size: 23px;
 
     background: rgba(255, 0, 100, 0.1);
-
     border: 1px solid #ff6b9d;
     border-radius: 20px;
 
     animation: appear 0.8s ease;
 }
 
-/* МУЗИКА */
-
 .music-box {
     margin-top: 25px;
 }
 
-/* СЕРДЕЧКА */
-
 .heart {
     position: fixed;
-
     bottom: -40px;
 
     color: #ff4f91;
@@ -180,50 +152,31 @@ button:active {
     animation: float 7s linear forwards;
 }
 
-/* ФУТЕР */
-
 .footer {
     margin-top: 60px;
     padding-bottom: 20px;
 
     color: #ff9fc4;
     opacity: 0.7;
-
     font-size: 14px;
 }
 
-/* АНІМАЦІЇ */
+section {
+    animation: appear 0.8s ease;
+}
 
 @keyframes backgroundMove {
-
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 @keyframes titlePulse {
-
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.04);
-    }
-
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
 }
 
 @keyframes float {
-
     0% {
         transform: translateY(0) rotate(0deg);
         opacity: 1;
@@ -233,11 +186,9 @@ button:active {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
-
 }
 
 @keyframes appear {
-
     from {
         opacity: 0;
         transform: translateY(25px);
@@ -247,19 +198,9 @@ button:active {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
-
-/* СТОРІНКИ */
-
-section {
-    animation: appear 0.8s ease;
-}
-
-/* АДАПТАЦІЯ ПІД ТЕЛЕФОН */
 
 @media (max-width: 600px) {
-
     .container {
         padding-top: 40px;
     }
@@ -294,6 +235,4 @@ section {
     #answer {
         font-size: 19px;
     }
-
 }
-
