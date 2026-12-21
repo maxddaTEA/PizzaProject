@@ -1,23 +1,166 @@
 
 <!DOCTYPE html>
 <html lang="uk">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Даня, пробач ❤️</title>
 
-    <title>Вибачення для Дані ❤️</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="style.css">
+body {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #120018, #360923, #18051f, #4b1035);
+    background-size: 400% 400%;
+    animation: bg 12s ease infinite;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+    padding: 60px 0;
+}
+
+h1 {
+    color: #ff70ad;
+    font-size: 40px;
+    text-shadow: 0 0 20px #ff0055;
+    animation: pulse 2s infinite;
+}
+
+h2 {
+    color: #ff8fba;
+    margin-top: 25px;
+}
+
+.subtitle {
+    margin-top: 20px;
+    color: #ffc5dc;
+    font-size: 20px;
+}
+
+.card {
+    margin: 35px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid #ff6b9d;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #a00055;
+    backdrop-filter: blur(10px);
+}
+
+.card p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+button {
+    display: inline-block;
+    margin: 12px;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ff0055, #ff75a8);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff0055;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #ff0055;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.page {
+    display: none;
+    animation: appear 0.7s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+#answer {
+    display: none;
+    margin: 25px auto;
+    padding: 25px;
+    border: 1px solid #ff6b9d;
+    border-radius: 20px;
+    color: #ffb2d0;
+    font-size: 21px;
+    line-height: 1.6;
+    background: rgba(255,0,100,0.12);
+}
+
+.footer {
+    margin-top: 50px;
+    color: #ff9fc4;
+    opacity: 0.7;
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: -1;
+    animation: float 7s linear forwards;
+}
+
+@keyframes bg {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.04); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 600px) {
+    h1 { font-size: 29px; }
+    .card { padding: 20px; }
+    .card p { font-size: 16px; }
+    button { width: 90%; }
+}
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
-    <!-- ЕТАП 1: ІНТРИГА -->
+    <!-- ПЕРША СТОРІНКА -->
 
-    <section id="page0">
+    <section id="page0" class="page active">
 
         <h1>Дань, як думаєш, шо тут? 👀</h1>
 
@@ -27,22 +170,18 @@
 
         <div class="card">
             <p>Не буду поки нічого розкривати 🤫</p>
-
             <p>Просто натисни кнопку нижче.</p>
-
             <h2>❤️</h2>
         </div>
 
-        <button onclick="showApology()">
-            Продовжити →
-        </button>
+        <button id="next1">Продовжити →</button>
 
     </section>
 
 
-    <!-- ЕТАП 2: ВИБАЧЕННЯ -->
+    <!-- ДРУГА СТОРІНКА -->
 
-    <section id="page1" style="display:none;">
+    <section id="page1" class="page">
 
         <h1>Даня, пробач мене ❤️</h1>
 
@@ -52,9 +191,7 @@
 
         <div class="card">
 
-            <p>
-                Даня, я хочу щиро попросити в тебе вибачення.
-            </p>
+            <p>Даня, я хочу щиро попросити в тебе вибачення.</p>
 
             <p>
                 Я розумію, що іноді поводився егоїстично,
@@ -86,16 +223,14 @@
 
         </div>
 
-        <button onclick="showChoice()">
-            Продовжити →
-        </button>
+        <button id="next2">Продовжити →</button>
 
     </section>
 
 
-    <!-- ЕТАП 3: ВИБІР -->
+    <!-- ТРЕТЯ СТОРІНКА -->
 
-    <section id="page2" style="display:none;">
+    <section id="page2" class="page">
 
         <h1>Тепер твоя черга ❤️</h1>
 
@@ -116,13 +251,9 @@
 
         </div>
 
-        <button onclick="forgive()">
-            ❤️ Так, пробачаю
-        </button>
+        <button id="forgive">❤️ Так, пробачаю</button>
 
-        <button onclick="think()">
-            🥺 Мені потрібно подумати
-        </button>
+        <button id="think">🥺 Мені потрібно подумати</button>
 
         <div id="answer"></div>
 
@@ -131,30 +262,141 @@
 
     <!-- МУЗИКА -->
 
-    <div class="music-box">
+    <button id="musicButton">🎵 Увімкнути музику</button>
 
-        <button id="musicButton" onclick="playMusic()">
-            🎵 Увімкнути музику
-        </button>
-
-    </div>
-
-    <audio id="music" loop preload="auto">
+    <audio id="music" loop preload="none">
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
-
-    <!-- ФУТЕР -->
-
     <div class="footer">
         Створено з щирим бажанням усе виправити ❤️
-        <br>
-        2026
+        <br>2026
     </div>
 
 </div>
 
-<script src="script.js"></script>
+
+<script>
+
+// ФУНКЦІЯ ПЕРЕМИКАННЯ СТОРІНОК
+
+function changePage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const page = document.getElementById(pageId);
+
+    if (page) {
+        page.classList.add("active");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// КНОПКИ ПРОДОВЖИТИ
+
+document.getElementById("next1").addEventListener("click", function() {
+    changePage("page1");
+});
+
+document.getElementById("next2").addEventListener("click", function() {
+    changePage("page2");
+});
+
+
+// КНОПКА ПРОБАЧЕННЯ
+
+document.getElementById("forgive").addEventListener("click", function() {
+
+    const answer = document.getElementById("answer");
+
+    answer.innerHTML = `
+        ❤️ Дякую тобі, Даня!
+        <br><br>
+        Я дуже ціную твоє прощення.
+        Обіцяю працювати над собою!
+    `;
+
+    answer.style.display = "block";
+});
+
+
+// КНОПКА ПОДУМАТИ
+
+document.getElementById("think").addEventListener("click", function() {
+
+    const answer = document.getElementById("answer");
+
+    answer.innerHTML = `
+        🥺 Я розумію.
+        <br><br>
+        Не поспішай. Я почекаю,
+        скільки буде потрібно.
+    `;
+
+    answer.style.display = "block";
+});
+
+
+// МУЗИКА
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+musicButton.addEventListener("click", async function() {
+
+    if (music.paused) {
+
+        try {
+            await music.play();
+            musicButton.textContent = "⏸️ Зупинити музику";
+        } catch (error) {
+            alert("Не вдалося відкрити music.mp3. Перевір назву та формат файлу.");
+            console.error(error);
+        }
+
+    } else {
+
+        music.pause();
+        musicButton.textContent = "🎵 Увімкнути музику";
+
+    }
+
+});
+
+
+// АНІМАЦІЯ СЕРДЕЧОК
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = ["❤️", "💕", "💗", "💖", "💘"];
+
+    heart.textContent = hearts[
+        Math.floor(Math.random() * hearts.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
 
 </body>
 </html>
