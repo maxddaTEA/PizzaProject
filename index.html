@@ -1,520 +1,213 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Даня, вибач мені</title>
-    <style>
-        @import url('https://googleapis.com');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пробач мене, Даня ❤️</title>
 
-        :root {
-            --bg-base: #06080d;
-            --card-surface: rgba(17, 21, 32, 0.72);
-            --card-border: rgba(255, 255, 255, 0.1);
-            --text-primary: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --text-muted: #94a3b8;
-            --indigo: #6366f1;
-            --blue: #3b82f6;
-            --cyan: #06b6d4;
-            --violet: #8b5cf6;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-base);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Живий фон із плавними переливами та сіткою */
-        .bg-canvas {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background: radial-gradient(circle at 50% 0%, #111827 0%, #06080d 75%);
-            overflow: hidden;
-        }
-
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
-        }
-
-        .glow-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(95px);
-            opacity: 0.45;
-            will-change: transform;
-        }
-
-        .orb-one {
-            width: 420px;
-            height: 420px;
-            background: linear-gradient(135deg, var(--indigo), var(--blue));
-            top: -120px;
-            left: -100px;
-            animation: driftOne 16s ease-in-out infinite alternate;
-        }
-
-        .orb-two {
-            width: 380px;
-            height: 380px;
-            background: linear-gradient(135deg, var(--cyan), var(--blue));
-            bottom: -100px;
-            right: -80px;
-            animation: driftTwo 18s ease-in-out infinite alternate;
-        }
-
-        .orb-three {
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(135deg, var(--violet), #ec4899);
-            top: 40%;
-            left: 50%;
-            opacity: 0.22;
-            animation: driftThree 20s ease-in-out infinite alternate;
-        }
-
-        @keyframes driftOne {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(60px, 45px) scale(1.12); }
-        }
-
-        @keyframes driftTwo {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(-55px, -40px) scale(1.1); }
-        }
-
-        @keyframes driftThree {
-            0% { transform: translate(-50%, -50%) scale(0.95); }
-            100% { transform: translate(-35%, -65%) scale(1.15); }
-        }
-
-        /* Головна скляна картка */
-        .card {
-            max-width: 580px;
-            width: 100%;
-            background: var(--card-surface);
-            backdrop-filter: blur(26px) saturate(140%);
-            -webkit-backdrop-filter: blur(26px) saturate(140%);
-            border: 1px solid var(--card-border);
-            border-radius: 28px;
-            padding: 42px 38px;
-            box-shadow: 
-                0 30px 70px rgba(0, 0, 0, 0.65),
-                0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-                0 1px 0 0 rgba(255, 255, 255, 0.16) inset;
-            position: relative;
-            overflow: hidden;
-            animation: cardEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 200%;
-            height: 2px;
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(99, 102, 241, 0.8) 25%,
-                rgba(6, 182, 212, 1) 50%,
-                rgba(139, 92, 246, 0.8) 75%,
-                transparent 100%
-            );
-            animation: borderFlow 6s linear infinite;
-        }
-
-        @keyframes borderFlow {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(50%); }
-        }
-
-        @keyframes cardEntrance {
-            from {
-                opacity: 0;
-                transform: translateY(28px) scale(0.97);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* Верхня панель із бейджем та кнопкою музики */
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            font-weight: 500;
-            color: #93c5fd;
-            background: rgba(59, 130, 246, 0.12);
-            border: 1px solid rgba(96, 165, 250, 0.25);
-            padding: 6px 14px;
-            border-radius: 999px;
-        }
-
-        .badge-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #38bdf8;
-            box-shadow: 0 0 10px #38bdf8;
-            animation: pulseGlow 2.2s ease-in-out infinite;
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(0.75); opacity: 0.45; }
-        }
-
-        /* Кнопка музики */
-        .music-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 6px 13px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 500;
-            font-family: inherit;
-            color: var(--text-secondary);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .music-toggle:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-        }
-
-        .equalizer {
-            display: inline-flex;
-            align-items: flex-end;
-            gap: 2px;
-            height: 12px;
-        }
-
-        .equalizer span {
-            width: 2.5px;
-            height: 4px;
-            background: #38bdf8;
-            border-radius: 2px;
-            transition: height 0.2s ease;
-        }
-
-        .music-toggle.playing .equalizer span:nth-child(1) {
-            animation: eqBar 0.8s ease-in-out infinite alternate;
-        }
-        .music-toggle.playing .equalizer span:nth-child(2) {
-            animation: eqBar 0.6s ease-in-out 0.2s infinite alternate;
-        }
-        .music-toggle.playing .equalizer span:nth-child(3) {
-            animation: eqBar 0.9s ease-in-out 0.4s infinite alternate;
-        }
-
-        @keyframes eqBar {
-            0% { height: 3px; }
-            100% { height: 12px; }
-        }
-
-        h1 {
-            font-size: 32px;
-            font-weight: 700;
-            line-height: 1.2;
-            letter-spacing: -0.03em;
-            margin-bottom: 24px;
-            background: linear-gradient(110deg, #ffffff 15%, #93c5fd 45%, #c4b5fd 75%, #ffffff 100%);
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: textGradient 7s ease infinite;
-        }
-
-        @keyframes textGradient {
-            0% { background-position: 0% center; }
-            50% { background-position: 100% center; }
-            100% { background-position: 0% center; }
-        }
-
-        /* Покрокові абзаци (спливаючий текст) */
-        .letter {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .step-block {
-            display: none;
-            color: var(--text-secondary);
-            font-size: 16.5px;
-            line-height: 1.75;
-            padding: 16px 18px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .step-block.visible {
-            display: block;
-            animation: popText 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes popText {
-            0% {
-                opacity: 0;
-                transform: translateY(16px) scale(0.97);
-                filter: blur(4px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0);
-            }
-        }
-
-        .highlight {
-            color: #ffffff;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 7px;
-            background: linear-gradient(120deg, rgba(99, 102, 241, 0.28), rgba(6, 182, 212, 0.26));
-            border: 1px solid rgba(129, 140, 248, 0.28);
-        }
-
-        /* Індикатор прогресу кроків */
-        .progress-dots {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin: 24px 0 18px;
-margin: 24px 0 18px;
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-.progress-dots span {
-width: 8px;
-height: 8px;
-border-radius: 50%;
-background: rgba(255, 255, 255, 0.15);
-transition: all 0.35s ease;
+
+body {
+    background: linear-gradient(135deg, #16051e, #410d30, #17051e);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
 }
-.progress-dots span.active {
-width: 24px;
-border-radius: 999px;
-background: linear-gradient(90deg, var(--indigo), var(--cyan));
-box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+
+.container {
+    padding: 50px 20px;
+    max-width: 850px;
+    margin: auto;
 }
-/* Кнопки */
-.btn {
-width: 100%;
-padding: 15px 24px;
-border-radius: 15px;
-font-size: 16px;
-font-weight: 600;
-font-family: inherit;
-cursor: pointer;
-position: relative;
-overflow: hidden;
-transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-}
-.btn-primary {
-border: none;
-color: #ffffff;
-background: linear-gradient(135deg, var(--indigo), var(--blue), var(--cyan));
-background-size: 200% 200%;
-box-shadow: 0 10px 26px rgba(59, 130, 246, 0.35);
-animation: btnGradient 5s ease infinite;
-}
-.btn-primary::after {
-content: "";
-position: absolute;
-top: 0;
-left: -120%;
-width: 80%;
-height: 100%;
-background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-transform: skewX(-22deg);
-transition: left 0.65s ease;
-}
-.btn-primary:hover::after {
-left: 140%;
-}
-.btn-primary:hover {
-transform: translateY(-2px);
-box-shadow: 0 14px 34px rgba(59, 130, 246, 0.52);
-}
-@keyframes btnGradient {
-0% { background-position: 0% 50%; }
-50% { background-position: 100% 50%; }
-100% { background-position: 0% 50%; }
-}
-.final-actions {
-display: none;
-flex-direction: column;
-gap: 12px;
-margin-top: 24px;
-}
-.final-actions.visible {
-display: flex;
-animation: popText 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.btn-secondary {
-background: rgba(255, 255, 255, 0.04);
-color: var(--text-secondary);
-border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.btn-secondary:hover {
-background: rgba(255, 255, 255, 0.09);
-color: #ffffff;
-border-color: rgba(255, 255, 255, 0.25);
-transform: translateY(-1px);
-}
-/* Блок відповіді після вибору */
-.response-box {
-display: none;
-margin-top: 20px;
-padding: 20px 22px;
-border-radius: 16px;
-background: rgba(12, 16, 26, 0.88);
-border: 1px solid rgba(99, 102, 241, 0.35);
-box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-font-size: 15.5px;
-line-height: 1.65;
-color: #e2e8f0;
-}
-.response-box.visible {
-display: block;
-animation: popText 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.contact-btn {
-display: inline-flex;
-align-items: center;
-gap: 6px;
-margin-top: 14px;
-padding: 10px 18px;
-border-radius: 11px;
-background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(6, 182, 212, 0.25));
-color: #93c5fd;
-text-decoration: none;
-font-weight: 600;
-font-size: 14.5px;
-border: 1px solid rgba(96, 165, 250, 0.35);
-transition: all 0.25s ease;
-}
-.contact-btn:hover {
-background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(6, 182, 212, 0.4));
-color: #ffffff;
-transform: translateY(-1px);
-}
-@media (max-width: 520px) {
-.card {
-padding: 28px 20px;
-border-radius: 22px;
-}
+
 h1 {
-font-size: 26px;
-}
-.step-block {
-font-size: 15.5px;
-padding: 14px 15px;
-}
+    font-size: 45px;
+    color: #ff6b9d;
+    text-shadow: 0 0 20px #ff0055;
+    animation: pulse 2s infinite;
 }
 
+.subtitle {
+    margin-top: 20px;
+    font-size: 21px;
+    color: #ffc5dc;
+}
 
-Відверто та без тиску
-Музика: вимк
+.card {
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid #ff6b9d;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #a00055;
+    backdrop-filter: blur(10px);
+}
 
-Даня, вибач мені
-Я зробив цю сторінку, бо не хочу нав'язуватися чи тиснути на тебе, але мені справді важливо сказати тобі це чесно.
-Останнім часом я поводився егоїстично — занадто зациклився на собі, своїх бажаннях та емоціях і зовсім не думав про те, як це виглядає та відчувається для тебе. Мені щиро соромно за це.
-Наша дружба для мене дуже важлива. Я не шукаю собі виправдань і не чекаю, що все одразу стане як раніше. Просто хочу, щоб ти знав: я все усвідомив і мені прикро, що я тебе підвів.
-Якщо тобі потрібен час, щоб охолонути — бери стільки, скільки треба. Я повністю поважаю твоє рішення.
+.card p {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
 
-Продовжити →
-Я готовий поговорити
-Мені ще потрібен час
-let currentStep = 1;
-const totalSteps = 4;
-let musicStarted = false;
-const audio = document.getElementById('bgMusic');
-const musicBtn = document.getElementById('musicBtn');
-const musicLabel = document.getElementById('musicLabel');
-audio.volume = 0.35;
+button {
+    border: none;
+    padding: 17px 30px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ff0055, #ff75a8);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 15px;
+    box-shadow: 0 0 20px #ff0055;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px #ff0055;
+}
+
+#answer {
+    font-size: 25px;
+    color: #ff9fc4;
+    margin-top: 25px;
+    display: none;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff4f91;
+    font-size: 25px;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.06); }
+}
+
+.footer {
+    margin-top: 50px;
+    color: #ff9fc4;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Даня, пробач мене ❤️</h1>
+
+<div class="subtitle">
+    Я знаю, що іноді буваю нестерпним...
+</div>
+
+<div class="card">
+
+<p>
+Даня, я хочу попросити в тебе вибачення.
+Я розумію, що моя поведінка була егоїстичною,
+і мені справді шкода.
+</p>
+
+<p>
+Я іноді думаю тільки про себе, не помічаючи,
+що мої слова та вчинки можуть образити інших.
+І це неправильно.
+</p>
+
+<p>
+Я не хочу виправдовуватися чи шукати причини.
+Я просто хочу визнати свою помилку.
+</p>
+
+<p>
+Ти для мене важлива людина, і я зовсім не хочу,
+щоб через мій егоїзм між нами були образи.
+</p>
+
+<p>
+Я не обіцяю стати ідеальним за одну секунду,
+але обіцяю працювати над собою.
+</p>
+
+<h2 style="color:#ff75a8; margin-top:25px;">
+Мені справді шкода. ❤️
+</h2>
+
+</div>
+
+<h2>Чи зможеш ти мене пробачити?</h2>
+
+<button onclick="showAnswer()">
+❤️ Так, я тебе пробачаю
+</button>
+
+<button onclick="document.getElementById('answer').style.display='block'">
+🥺 Мені треба подумати
+</button>
+
+<div id="answer">
+    Дякую, Даня... ❤️<br>
+    Я дуже це ціную!
+</div>
+
+<button onclick="playMusic()">🎵 Увімкнути музику</button>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="footer">
+    Створено з любов'ю та щирим бажанням усе виправити ❤️
+    <br>2026
+</div>
+
+</div>
+
+<script>
+function showAnswer() {
+    document.getElementById("answer").style.display = "block";
+    document.getElementById("answer").innerHTML =
+    "Дякую, Даня! ❤️ Обіцяю цінувати твоє прощення!";
+}
+
 function playMusic() {
-audio.play().then(() => {
-musicBtn.classList.add('playing');
-musicLabel.textContent = 'Музика: увімк';
-musicStarted = true;
-}).catch(() => {});
+    let music = document.getElementById("music");
+    music.play();
 }
-function toggleMusic() {
-if (audio.paused) {
-playMusic();
-} else {
-audio.pause();
-musicBtn.classList.remove('playing');
-musicLabel.textContent = 'Музика: вимк';
+
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💕","💗","💖","🥺"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (4 + Math.random()*5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
 }
-}
-function nextStep() {
-if (!musicStarted && audio.paused) {
-playMusic();
-}
-if (currentStep < totalSteps) {
-currentStep++;
-const nextBlock = document.getElementById('step' + currentStep);
-nextBlock.classList.add('visible');
-const dots = document.querySelectorAll('#progressDots span');
-dots.forEach((dot, idx) => {
-if (idx < currentStep) dot.classList.add('active');
-});
-nextBlock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-if (currentStep === totalSteps) {
-document.getElementById('stepControls').style.display = 'none';
-document.getElementById('finalActions').classList.add('visible');
-}
-}
-}
-function selectOption(type) {
-const box = document.getElementById('responseBox');
-box.classList.add('visible');
-if (type === 'talk') {
-box.innerHTML = Дякую, Даня, що дав шанс усе спокійно обговорити. Напиши або набери, коли будеш готовий — я на зв'язку і готовий тебе вислухати.<br> <a class="contact-btn" href="https://t.me" target="_blank">Написати мені в Telegram →</a>;
-} else {
-box.innerHTML = Я повністю розумію і поважаю твій вибір. Не буду тебе турбувати — якщо колись захочеш поговорити, я завжди відкритий.;
-}
-box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
