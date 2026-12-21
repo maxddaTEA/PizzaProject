@@ -1,123 +1,141 @@
 
-// ПЕРЕХІД МІЖ ЕТАПАМИ
+// ЧЕКАЄМО ЗАВАНТАЖЕННЯ СТОРІНКИ
 
-function changePage(hide, show) {
+document.addEventListener("DOMContentLoaded", function () {
 
-    document.getElementById(hide).style.display = "none";
+    // ПЕРЕХІД МІЖ СТОРІНКАМИ
 
-    document.getElementById(show).style.display = "block";
+    function changePage(hide, show) {
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+        const oldPage = document.getElementById(hide);
+        const newPage = document.getElementById(show);
 
-}
+        if (!oldPage || !newPage) {
+            console.error("Сторінку не знайдено!");
+            return;
+        }
 
+        oldPage.style.display = "none";
+        newPage.style.display = "block";
 
-// ПЕРЕХІД ДО ВИБАЧЕННЯ
-
-function showApology() {
-    changePage("page0", "page1");
-}
-
-
-// ПЕРЕХІД ДО ВИБОРУ
-
-function showChoice() {
-    changePage("page1", "page2");
-}
-
-
-// ЯКЩО ДАНЯ ПРОБАЧИВ
-
-function forgive() {
-
-    let answer = document.getElementById("answer");
-
-    answer.innerHTML = `
-        ❤️ Дякую тобі, Даня!
-        <br><br>
-        Я дуже ціную твоє прощення.
-        Обіцяю працювати над собою!
-    `;
-
-    answer.style.display = "block";
-
-}
-
-
-// ЯКЩО ДАНІ ПОТРІБЕН ЧАС
-
-function think() {
-
-    let answer = document.getElementById("answer");
-
-    answer.innerHTML = `
-        🥺 Я розумію.
-        <br><br>
-        Не поспішай. Я почекаю,
-        скільки буде потрібно.
-    `;
-
-    answer.style.display = "block";
-
-}
-
-
-// МУЗИКА
-
-let music = document.getElementById("music");
-
-function playMusic() {
-
-    let button = document.getElementById("musicButton");
-
-    if (music.paused) {
-
-        music.play();
-
-        button.innerHTML = "⏸️ Зупинити музику";
-
-    } else {
-
-        music.pause();
-
-        button.innerHTML = "🎵 Увімкнути музику";
-
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     }
 
-}
+
+    // КНОПКИ ПРОДОВЖИТИ
+
+    window.showApology = function () {
+        changePage("page0", "page1");
+    };
+
+    window.showChoice = function () {
+        changePage("page1", "page2");
+    };
 
 
-// АНІМАЦІЯ СЕРДЕЧОК
+    // ВІДПОВІДІ ДАНІ
 
-function createHeart() {
+    window.forgive = function () {
 
-    let heart = document.createElement("div");
+        const answer = document.getElementById("answer");
 
-    heart.className = "heart";
+        answer.innerHTML = `
+            ❤️ Дякую тобі, Даня!
+            <br><br>
+            Я дуже ціную твоє прощення.
+            Обіцяю працювати над собою!
+        `;
 
-    let hearts = ["❤️", "💕", "💗", "💖", "💘"];
-
-    heart.innerHTML = hearts[
-        Math.floor(Math.random() * hearts.length)
-    ];
-
-    heart.style.left = Math.random() * 100 + "vw";
-
-    heart.style.animationDuration =
-        (4 + Math.random() * 5) + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-        heart.remove();
-    }, 9000);
-
-}
+        answer.style.display = "block";
+    };
 
 
-// СТВОРЮЄМО СЕРДЕЧКА КОЖНІ 500 МС
+    window.think = function () {
 
-setInterval(createHeart, 500);
+        const answer = document.getElementById("answer");
+
+        answer.innerHTML = `
+            🥺 Я розумію.
+            <br><br>
+            Не поспішай. Я почекаю,
+            скільки буде потрібно.
+        `;
+
+        answer.style.display = "block";
+    };
+
+
+    // МУЗИКА
+
+    const music = document.getElementById("music");
+    const musicButton = document.getElementById("musicButton");
+
+    window.playMusic = async function () {
+
+        if (!music || !musicButton) {
+            alert("Не знайдено аудіо або кнопку музики!");
+            return;
+        }
+
+        if (music.paused) {
+
+            try {
+
+                await music.play();
+
+                musicButton.innerHTML = "⏸️ Зупинити музику";
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Не вдалося відтворити музику. Перевір music.mp3!"
+                );
+
+            }
+
+        } else {
+
+            music.pause();
+
+            musicButton.innerHTML = "🎵 Увімкнути музику";
+
+        }
+    };
+
+
+    // АНІМАЦІЯ СЕРДЕЧОК
+
+    function createHeart() {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        const hearts = ["❤️", "💕", "💗", "💖", "💘"];
+
+        heart.innerHTML =
+            hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (4 + Math.random() * 5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function () {
+            heart.remove();
+        }, 9000);
+    }
+
+
+    // СТВОРЮЄМО СЕРДЕЧКА
+
+    setInterval(createHeart, 500);
+
+});
